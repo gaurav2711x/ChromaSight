@@ -1,0 +1,148 @@
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "tailwindcss";
+
+:root {
+  --bg: #F7F8FC;
+  --surface: #FFFFFF;
+  --text: #14203A;
+  --muted: #56627A;
+  --primary: #3B3FD8;
+  --pulse: #E5486A;
+  --success: #0B7F62;
+  --noread: #9A5300;
+  --simbadge: #B5192F;
+  --border: #E2E6F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Smooth 200-300 ms screen/state entry */
+@keyframes csFadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cs-enter {
+  animation: csFadeSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Heartbeat pulse synced via inline animation-duration */
+@keyframes csHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.13);
+  }
+  65% {
+    transform: scale(1);
+  }
+}
+
+.cs-heartbeat {
+  animation-name: csHeartbeat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform-origin: center;
+}
+
+/* Soft scan line across face while collecting signal */
+@keyframes csScanLine {
+  0% {
+    top: 8%;
+    opacity: 0.15;
+  }
+  15%, 85% {
+    opacity: 0.78;
+  }
+  100% {
+    top: 88%;
+    opacity: 0.15;
+  }
+}
+
+.cs-scanline {
+  animation: csScanLine 2.2s ease-in-out infinite alternate;
+}
+
+/* Hero skin-tint subtle pulse synced with waveform */
+@keyframes csSkinTintPulse {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  25% {
+    filter: brightness(0.95);
+  }
+  55% {
+    filter: brightness(1.015);
+  }
+}
+
+.cs-skin-pulse {
+  animation: csSkinTintPulse 0.833s ease-in-out infinite;
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+input[type="range"] {
+  accent-color: #3B3FD8;
+}
